@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>75 Hard Challenge Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>75 Hard 💪</h2>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item" data-page="landing" id="nav-home">Home</button>
+                <button class="nav-item" data-page="dashboard" id="nav-dashboard">Dashboard</button>
+                <button class="nav-item" data-page="profile" id="nav-profile">Profile</button>
+                <button class="nav-item" data-page="leaderboard" id="nav-leaderboard">Leaderboard</button>
+                <button class="nav-item" data-page="journal" id="nav-journal">Journal</button>
+                <button class="nav-item" data-page="stats" id="nav-stats">Stats</button>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn--sm" id="theme-toggle">🌙</button>
+                <button class="btn btn--sm" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <main class="page active" id="landing-page">
+        <div class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Transform Your Life in 75 Days</h1>
+                    <p class="hero-description">
+                        The 75 Hard Challenge is a mental toughness program that will completely transform your mindset, 
+                        discipline, and overall approach to life.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg" id="start-challenge">Start Challenge</button>
+                        <button class="btn btn--outline btn--lg" id="learn-more">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="rules-section">
+            <div class="container">
+                <h2>The 5 Non-Negotiable Rules</h2>
+                <div class="rules-grid" id="rules-grid">
+                    <!-- Rules will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Change Your Life?</h2>
+                <p>Join thousands of people who have completed the 75 Hard Challenge</p>
+                <button class="btn btn--primary btn--lg" id="join-challenge">Join the Challenge</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modal -->
+    <div class="modal hidden" id="auth-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="auth-title">Create Account</h3>
+                <button class="modal-close" id="close-auth">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" class="form-control" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="goal">What's your main goal?</label>
+                        <select class="form-control" id="goal">
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="mental-toughness">Mental Toughness</option>
+                            <option value="overall-health">Overall Health</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Start My Journey</button>
+                </form>
+                <p class="auth-switch">
+                    Already have an account? <button class="link-btn" id="switch-to-login">Login here</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <main class="page" id="dashboard-page">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-welcome">
+                    <h1>Welcome back, <span id="user-name">Champion</span>!</h1>
+                    <p class="motivational-quote" id="daily-quote"></p>
+                </div>
+                <div class="progress-summary">
+                    <div class="progress-card">
+                        <h3>Day</h3>
+                        <div class="progress-number" id="current-day">1</div>
+                        <div class="progress-total">/ 75</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="daily-tasks">
+                <h2>Today's Tasks</h2>
+                <div class="tasks-grid" id="tasks-grid">
+                    <!-- Tasks will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="quick-stats">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Current Streak</h4>
+                        <div class="stat-value" id="current-streak">0</div>
+                        <div class="stat-label">days</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Success Rate</h4>
+                        <div class="stat-value" id="success-rate">0</div>
+                        <div class="stat-label">%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Points</h4>
+                        <div class="stat-value" id="total-points">0</div>
+                        <div class="stat-label">pts</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Level</h4>
+                        <div class="stat-value" id="user-level">1</div>
+                        <div class="stat-label">lvl</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Page -->
+    <main class="page" id="profile-page">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-details">
+                        <h1 id="profile-name">Your Name</h1>
+                        <p id="profile-goal">Goal: Mental Toughness</p>
+                        <div class="profile-stats">
+                            <span>Day <span id="profile-day">1</span> of 75</span>
+                            <span>Level <span id="profile-level">1</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievements-section">
+                <h2>Achievements</h2>
+                <div class="badges-grid" id="badges-grid">
+                    <!-- Badges will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button class="btn btn--outline" id="edit-profile">Edit Profile</button>
+                <button class="btn btn--outline" id="reset-challenge">Reset Challenge</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Leaderboard Page -->
+    <main class="page" id="leaderboard-page">
+        <div class="container">
+            <h1>Leaderboard</h1>
+            <div class="leaderboard-filters">
+                <button class="filter-btn active" data-filter="all">All Time</button>
+                <button class="filter-btn" data-filter="week">This Week</button>
+                <button class="filter-btn" data-filter="month">This Month</button>
+            </div>
+            
+            <div class="leaderboard-list" id="leaderboard-list">
+                <!-- Leaderboard entries will be populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Journal Page -->
+    <main class="page" id="journal-page">
+        <div class="container">
+            <div class="journal-header">
+                <h1>Daily Journal</h1>
+                <button class="btn btn--primary" id="add-entry">Add Entry</button>
+            </div>
+            
+            <div class="journal-entries" id="journal-entries">
+                <!-- Journal entries will be populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Journal Entry Modal -->
+    <div class="modal hidden" id="journal-modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Daily Journal Entry</h3>
+                <button class="modal-close" id="close-journal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="journal-form">
+                    <div class="form-group">
+                        <label class="form-label" for="journal-date">Date</label>
+                        <input type="date" class="form-control" id="journal-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="diet-notes">Diet Notes</label>
+                        <textarea class="form-control" id="diet-notes" rows="3" placeholder="What did you eat today?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="workout-notes">Workout Notes</label>
+                        <textarea class="form-control" id="workout-notes" rows="3" placeholder="Describe your workouts..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reading-notes">Reading Notes</label>
+                        <textarea class="form-control" id="reading-notes" rows="3" placeholder="What book are you reading? Key insights?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reflection">Daily Reflection</label>
+                        <textarea class="form-control" id="reflection" rows="4" placeholder="How did today go? What challenges did you face?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Save Entry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Page -->
+    <main class="page" id="stats-page">
+        <div class="container">
+            <h1>Your Statistics</h1>
+            
+            <div class="stats-overview">
+                <div class="stats-grid">
+                    <div class="stat-card highlighted">
+                        <h4>Days Completed</h4>
+                        <div class="stat-value" id="stats-days-completed">0</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="days-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Longest Streak</h4>
+                        <div class="stat-value" id="stats-longest-streak">0</div>
+                        <div class="stat-label">days</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Tasks Completed</h4>
+                        <div class="stat-value" id="stats-tasks-completed">0</div>
+                        <div class="stat-label">total</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Achievement Points</h4>
+                        <div class="stat-value" id="stats-total-points">0</div>
+                        <div class="stat-label">pts</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-breakdown">
+                <h2>Task Completion Rates</h2>
+                <div class="task-stats" id="task-stats">
+                    <!-- Task statistics will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal hidden" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="success-title">Great Job!</h3>
+                <button class="modal-close" id="close-success">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="success-content">
+                    <div class="success-icon" id="success-icon">🎉</div>
+                    <p id="success-message">You've completed all tasks for today!</p>
+                    <div class="points-earned" id="points-earned">+20 points earned!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
